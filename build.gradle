@@ -21,7 +21,7 @@ dependencies {
 
     annotationProcessor("com.velocitypowered:velocity-api:$velocityVersion")
 
-    implementation "dev.dejvokep:boosted-yaml:1.3.6"
+    implementation "dev.dejvokep:boosted-yaml:1.3.8"
 }
 
 shadowJar {
