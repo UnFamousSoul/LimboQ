@@ -88,29 +88,29 @@ public class LimboQ {
             manager.register(commandMeta, new Reload(this));
         }
 
-        Optional<RegisteredServer> server = getServer().getServer(config.MAIN_SERVER);
+        Optional<RegisteredServer> server = getServer().getServer(config.mainServer);
         server.ifPresentOrElse(registeredServer -> {
             targetServer = registeredServer;
             startPingTask();
             startQueueTask();
-        }, () -> logger.error("Server {} doesn't exists!", config.MAIN_SERVER));
+        }, () -> logger.error("Server {} doesn't exists!", config.mainServer));
     }
 
     private Limbo createQueueServer() {
         return factory.createLimbo(
                         factory.createVirtualWorld(
-                                Dimension.valueOf(config.WORLD_DIMENSION),
-                                config.WORLD_X,
-                                config.WORLD_Y,
-                                config.WORLD_Z,
-                                config.WORLD_YAW,
-                                config.WORLD_PITCH)
+                                Dimension.valueOf(config.worldDimension),
+                                config.worldX,
+                                config.worldY,
+                                config.worldZ,
+                                config.worldYaw,
+                                config.worldPitch)
                 )
-                .setName(config.WORLD_NAME)
-                .setWorldTime(config.WORLD_TIME)
-                .setGameMode(GameMode.valueOf(config.WORLD_GAMEMODE))
-                .setViewDistance(config.WORLD_VIEW_DISTANCE)
-                .setSimulationDistance(config.WORLD_SIMULATION_DISTANCE);
+                .setName(config.worldName)
+                .setWorldTime(config.worldTime)
+                .setGameMode(GameMode.valueOf(config.worldGamemode))
+                .setViewDistance(config.worldViewDistance)
+                .setSimulationDistance(config.worldSimulationDistance);
     }
 
     public void queuePlayer(Player player) {
@@ -135,7 +135,7 @@ public class LimboQ {
 
     private void startQueueTask() {
         if (queueTask != null) queueTask.cancel();
-        queueTask = getServer().getScheduler().buildTask(this, this::queue).repeat(config.MAIN_CHECK_INTERVAL, TimeUnit.MILLISECONDS).schedule();
+        queueTask = getServer().getScheduler().buildTask(this, this::queue).repeat(config.mainCheckInterval, TimeUnit.MILLISECONDS).schedule();
     }
 
     private void queue() {
@@ -145,20 +145,20 @@ public class LimboQ {
                 if (queuedPlayers.isEmpty()) return;
 
                 LimboPlayer player = queuedPlayers.getFirst();
-                player.getProxyPlayer().sendRichMessage(config.LOCALE_CONNECTING_MESSAGE);
+                player.getProxyPlayer().sendRichMessage(config.localeConnectingMessage);
                 player.disconnect();
             }
             case FULL -> {
                 AtomicInteger i = new AtomicInteger(0);
-                queuedPlayers.forEach(p -> p.getProxyPlayer().sendRichMessage(MessageFormat.format(config.LOCALE_QUEUE_MESSAGE, i.incrementAndGet())));
+                queuedPlayers.forEach(p -> p.getProxyPlayer().sendRichMessage(MessageFormat.format(config.localeQueueMessage, i.incrementAndGet())));
             }
-            case OFFLINE -> queuedPlayers.forEach((p) -> p.getProxyPlayer().sendRichMessage(config.LOCALE_SERVER_OFFLINE));
+            case OFFLINE -> queuedPlayers.forEach((p) -> p.getProxyPlayer().sendRichMessage(config.localeServerOffline));
         }
     }
 
     private void startPingTask() {
         if (pingTask != null) pingTask.cancel();
-        pingTask = getServer().getScheduler().buildTask(this, this::ping).repeat(config.MAIN_CHECK_INTERVAL, TimeUnit.MILLISECONDS).schedule();
+        pingTask = getServer().getScheduler().buildTask(this, this::ping).repeat(config.mainCheckInterval, TimeUnit.MILLISECONDS).schedule();
     }
 
     private void ping() {

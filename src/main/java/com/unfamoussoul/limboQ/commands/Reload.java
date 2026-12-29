@@ -13,7 +13,7 @@ public class Reload extends AbstractCommand {
     public void run(Invocation invocation) {
         try {
             plugin.reload();
-            invocation.source().sendRichMessage(plugin.config.LOCALE_RELOAD);
-        } catch (Exception e) {invocation.source().sendRichMessage(plugin.config.LOCALE_RELOAD_FAILED + e);}
+            invocation.source().sendRichMessage(plugin.config.localeReload);
+        } catch (Exception e) {invocation.source().sendRichMessage(plugin.config.localeReloadFailed + e);}
     }
 }
